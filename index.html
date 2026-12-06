@@ -1,27 +1,97 @@
-Create a modern responsive AI chatbot website called TurkmenGPT.
 
-Design:
+<!DOCTYPE html>
+<html lang="tk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TurkmenGPT</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#101817;color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ padding:20px;background:#172b28;
+ display:flex;align-items:center;gap:12px;
+ border-bottom:1px solid #31534b;
+}
+.logo{font-size:30px}
+header h2{margin:0;color:#7ce0bb}
+header p{margin:5px 0 0;color:#aaa;font-size:12px}
+main{max-width:700px;margin:auto;padding:20px}
+.welcome{text-align:center;margin:65px 0 35px}
+.welcome h1{color:#7ce0bb;font-size:30px}
+.welcome p{color:#bbb}
+#chat{padding-bottom:100px}
+.msg{
+ padding:14px 17px;border-radius:16px;
+ margin:14px 0;line-height:1.5;
+ max-width:90%;white-space:pre-wrap;
+}
+.user{background:#245d4d;margin-left:auto}
+.bot{background:#263431;margin-right:auto}
+footer{
+ position:fixed;bottom:0;left:0;right:0;
+ background:#172b28;padding:15px;
+ display:flex;gap:10px;
+}
+input{
+ flex:1;min-width:0;padding:15px;
+ border-radius:25px;border:1px solid #54766b;
+ background:#263431;color:white;font-size:16px;
+}
+button{
+ border:0;border-radius:50%;width:50px;
+ background:#55c79a;color:#10231d;
+ font-size:23px;font-weight:bold;
+}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">🇹🇲</div>
+<div>
+<h2>TurkmenGPT</h2>
+<p>Türkmen emeli aň kömekçisi</p>
+</div>
+</header>
+<main>
+<div class="welcome" id="welcome">
+<h1>Salam! 👋</h1>
+<p>Men TurkmenGPT. Saňa kömek etmäge taýýar!</p>
+<p>Türkmençe, rusça ýa-da iňlisçe ýazyp bilersiň.</p>
+</div>
+<div id="chat"></div>
+</main>
+<footer>
+<input id="message" placeholder="Habaryňy ýaz..." />
+<button onclick="send()">➤</button>
+</footer>
+<script>
+function send(){
+ const input=document.getElementById('message');
+ const value=input.value.trim();
+ if(!value)return;
+ document.getElementById('welcome').style.display='none';
+ const chat=document.getElementById('chat');
 
-- Black and dark charcoal background.
-- Beautiful turquoise and emerald green accents.
-- A unique circular AI logo inspired by Turkmenistan.
-- Website name: TurkmenGPT.
-- Subtitle: Türkmenistanyň emeli aňy.
-- Modern ChatGPT-like chat interface.
-- Rounded message bubbles.
-- Message input fixed at the bottom.
-- Mobile-first design, optimized for Android phones.
+ const user=document.createElement('div');
+ user.className='msg user';
+ user.textContent=value;
+ chat.appendChild(user);
 
-Features:
+ const bot=document.createElement('div');
+ bot.className='msg bot';
+ bot.textContent='Salam! Men TurkmenGPT. Häzir synag görnüşinde işleýärin. Hakyky emeli aňy birikdirmek üçin indiki tapgyr gerek.';
+ chat.appendChild(bot);
 
-- Chat interface with user and assistant messages.
-- Language selection: Turkmen, Russian, English.
-- New chat button.
-- Chat history sidebar.
-- Typing indicator.
-- Clean and professional design.
-
-Important:
-Build a working web application, not just a static mockup.
-For now, create the frontend and prepare the backend structure for future AI integration.
-Do not require paid services or API keys for the initial version.
+ input.value='';
+ window.scrollTo(0,document.body.scrollHeight);
+}
+document.getElementById('message').addEventListener('keydown',e=>{
+ if(e.key==='Enter')send();
+});
+</script>
+</body>
+</html>
